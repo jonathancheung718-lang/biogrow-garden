@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - site.tar.gz
+      - 'overrides/**'
       - .github/workflows/publish.yml
   workflow_dispatch:
 permissions:
@@ -26,6 +27,7 @@ jobs:
           echo "d72ec1b76b2a5c1cee5d8442d467bea0da9170370e7729be6f8e72fac0991097  site.tar.gz" | sha256sum --check
           mkdir -p public
           tar -xzf site.tar.gz -C public
+          cp -R overrides/. public/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
